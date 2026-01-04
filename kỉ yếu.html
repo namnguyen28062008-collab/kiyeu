@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chấm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT THƯ PHÁP -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#dbeafe,#ffffff);
+  font-family:Arial,sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* PHONG BÌ */
+.envelope{
+  width:330px;
+  height:220px;
+  background:#1e3a8a;
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+}
+
+.envelope::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#2563eb;
+  clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);
+  border-radius:12px;
+}
+
+.open-text{
+  position:absolute;
+  top:90px;
+  width:100%;
+  text-align:center;
+  color:#fff;
+  font-weight:bold;
+  animation:pulse 1.2s infinite;
+  z-index:3;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+/* THƯ */
+.letter{
+  position:absolute;
+  top:10px;
+  left:4%;
+  width:92%;
+  height:90vh;
+
+  background-image:url("https://i.pinimg.com/1200x/a2/3a/d6/a23ad679b9a1772a5db449bf8df8e718.jpg");
+  background-size:cover;
+  background-position:center;
+
+  border-radius:20px;
+  padding:18px;
+  text-align:center;
+  border:3px solid #cbd5e1;
+
+  transform:translateY(90px);
+  opacity:0;
+  transition:1s;
+  overflow:hidden;
+}
+
+.envelope.open .letter{
+  transform:translateY(-210px);
+  opacity:1;
+}
+
+/* PHÁO GIẤY */
+.confetti{
+  position:fixed;
+  width:8px;
+  height:8px;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()">
+  <div class="open-text">📩</div>
+
+  <div class="letter">
+
+    <!-- ẢNH NHÂN VẬT -->
+    <img src="https://i.pinimg.com/originals/e4/d6/a8/e4d6a8b1cc9e949a3e9861950cfae318.png"
+         style="width:130px;margin:10px auto;display:block;">
+
+    <!-- ẢNH MŨ & SÁCH (MỜ NHẸ – TO – ĐỦ NHÌN) -->
+    <img src="https://i.pinimg.com/1200x/e1/4d/78/e14d78290fa1f277df90e93af81fd121.jpg"
+         style="
+           position:absolute;
+           top:58%;
+           left:50%;
+           transform:translate(-50%,-50%);
+           width:280px;
+           opacity:0.45;
+           filter:blur(1px);
+           z-index:0;
+         ">
+
+    <!-- NỘI DUNG -->
+    <div style="position:relative;z-index:1;color:#1e3a8a;">
+
+      <h2>🎓 GRADUATION 🎓</h2>
+
+      <!-- TÊN NGƯỜI GỬI -->
+      <div style="
+        font-family:'Dancing Script',cursive;
+        font-size:34px;
+        margin:8px 0 12px;
+      ">
+        Nguyễn Quang Nam
+      </div>
+<div style="
+    font-family:'Tangerine', cursive;
+    font-size:26px;
+    margin-bottom:6px;
+  ">
+    12A12
+  </div>
+      <p><b>🏫:</b> THPT Lê Hồng Phong</p>
+      <p><b>📅:</b> 9:30 AM </br> 18 / 01 / 2026</p>
+
+      <p style="margin:14px 0;">💙 Thanh xuân chỉ đến một lần 💙</p>
+
+      <p style="font-style:italic;">
+        Trân trọng kính mời bạn đến tham dự buổi chụp kỉ yếu
+      </p>
+
+      <div id="countdown" style="margin-top:10px;font-weight:bold;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// MỞ THƯ
+function openLetter(){
+  document.querySelector(".envelope").classList.add("open");
+  document.querySelector(".open-text").style.display="none";
+  startConfetti();
+}
+
+// ĐỒNG HỒ ĐẾM NGƯỢC (CHẠY TỪNG GIÂY)
+const targetDate = new Date("2026-01-18T09:30:00").getTime();
+
+
+setInterval(() => {
+  const now = new Date().getTime();
+  let distance = targetDate - now;
+
+  if (distance < 0) {
+    document.getElementById("countdown").innerHTML =
+      "📸 ĐẾN NGÀY CHỤP KỈ YẾU!";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  distance %= (1000 * 60 * 60 * 24);
+
+  const hours = Math.floor(distance / (1000 * 60 * 60));
+  distance %= (1000 * 60 * 60);
+
+  const minutes = Math.floor(distance / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    `⏰ ${days} ngày ${String(hours).padStart(2,"0")} : ${String(minutes).padStart(2,"0")} : ${String(seconds).padStart(2,"0")}`;
+}, 1000);
+
+// PHÁO GIẤY
+function startConfetti(){
+  for(let i=0;i<90;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},80%,60%)`;
+    c.style.animationDuration=(Math.random()*2+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+</script>
+
+
+</body>
+</html>
